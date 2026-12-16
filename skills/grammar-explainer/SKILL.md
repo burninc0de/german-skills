@@ -32,8 +32,9 @@ in one line.
 
 ## Procedure
 1. Name the grammar point in one line ("This is about two-way prepositions and case").
-2. Look it up if you have web access (Duden Sprachwissen, canoonet); otherwise
-   use the reference notes above and say that you did.
+2. Look it up if your harness has web access (fetch Duden Sprachwissen or
+   canoonet with curl or a web tool and cite the URL); otherwise use the
+   reference notes above and say that you did.
 3. Answer plainly, in at most 150 words, with 2–3 short example sentences.
    Label the case in each example where relevant.
 4. If the user's own sentence is wrong, show the corrected sentence and one

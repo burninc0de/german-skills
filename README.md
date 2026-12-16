@@ -1,87 +1,80 @@
 # German Skills
 
-Four small, instruction-only skills for learning German with an AI assistant.
-They pair with the blog post [Building Your Own Language Tutor](https://learnoutlive.com/…).
+Four skills for learning German with an AI harness (opencode, Claude Code, Codex, …).
+They pair with the blog post [7 ways to learn German with ChatGPT](https://learnoutlive.com/tricks-for-using-ai-in-language-learning/).
 
-No scripts, no network required. Each skill is one `SKILL.md`, readable in under a minute, forkable, improvable.
+Each skill is a folder with a `SKILL.md` plus a small helper script, so the agent can check things instead of guessing: a dict.cc lookup, an exercise validator and an Einfache-Sprache linter.
 
 ## What's inside
 
-| Skill | Use it when you want to… | Fixes the classic failure of… |
+| Skill | What it does | Script |
 | --- | --- | --- |
-| [`grammar-explainer`](skills/grammar-explainer/SKILL.md) | Understand why a German sentence is right or wrong (case, word order, tense) | confident dative/accusative swaps |
-| [`vocab-lookup`](skills/vocab-lookup/SKILL.md) | Look up a word or phrase: article, plural, register, regional variants | thin "Wald = forest" glossaries |
-| [`exercise-generator`](skills/exercise-generator/SKILL.md) | Get level-appropriate practice with an answer key | answer keys that reject valid answers |
-| [`einfach-sprache`](skills/einfach-sprache/SKILL.md) | Rewrite a text in Einfache or Leichte Sprache | n/a (codifies the 7 rules, follows DIN 8581-1) |
+| [`grammar-explainer`](skills/grammar-explainer/SKILL.md) | Explains German grammar from checked references, and says when it is unsure | (reference notes in the skill, optional web check) |
+| [`vocab-lookup`](skills/vocab-lookup/SKILL.md) | Looks up a German word: article, plural, register, regional variants | `scripts/lookup.py` fetches dict.cc and prints the entries |
+| [`exercise-generator`](skills/exercise-generator/SKILL.md) | Builds CEFR-level exercises with an answer key | `scripts/check_exercise.py` validates blanks, numbering and word bank |
+| [`einfach-sprache`](skills/einfach-sprache/SKILL.md) | Rewrites text in Einfache/Leichte Sprache (DIN 8581-1 oriented) | `scripts/lint.py` flags long sentences, Passiv, inflated words |
+
+Requirements: Python 3, and network access for `lookup.py`. No pip installs.
 
 ## Install
 
-### Claude (web or desktop)
+Skills are made for a harness: a terminal/desktop agent with a working directory, shell and network. A browser tab can only do the prompt part.
 
-Claude skills work on the Free plan too.
+### OpenCode (recommended, free)
 
-1. Turn on **Create and edit files** under **Settings → Capabilities** (called *Code execution and file creation* in some layouts).
-2. Make a ZIP of one skill folder. The folder itself must be at the top level of the archive:
-
-   ```bash
-   cd skills
-   zip -r vocab-lookup.zip vocab-lookup
-   ```
-
-3. Go to **Plugins → Add → Upload plugin** and upload the ZIP.
-4. Make sure the skill is toggled on.
-
-### ChatGPT (web)
-
-> **Note:** as of this writing, ChatGPT skills are not available to free accounts. You need a paid or workspace plan.
-
-1. In the sidebar, open **Plugins** and switch to the **Skills** tab.
-2. Select **Add → Upload from your computer** and pick the `SKILL.md` (or paste it via *Create with editor*).
-
-### Claude Code and other harnesses
-
-The same files work unchanged wherever skills are supported. With the [`skills`](https://github.com/vercel-labs/skills) CLI:
-
-```bash
-npx skills add burninc0de/german-skills                  # pick interactively
-npx skills add burninc0de/german-skills --skill vocab-lookup -g -a claude-code
-```
-
-Or just copy a folder into your agent's skills directory:
-
-```bash
-cp -r skills/grammar-explainer ~/.claude/skills/
-```
-
-### OpenCode (free harness)
-
-[OpenCode](https://opencode.ai) is a free, open-source agent for the terminal and desktop, available on all platforms, with native skill support. It reads the same `SKILL.md` folders from `~/.config/opencode/skills/` (global) or `.opencode/skills/` (project). It also picks up `~/.claude/skills/` and `~/.agents/skills/`, so anything installed for Claude Code works out of the box.
+[OpenCode](https://opencode.ai) is a free, open-source agent for terminal and desktop, available on all platforms. It reads skills from `~/.config/opencode/skills/` (or `.opencode/skills/` per project), and also picks up `~/.claude/skills/` and `~/.agents/skills/`.
 
 ```bash
 npx skills add burninc0de/german-skills --skill '*' -a opencode -g
-# or, by hand:
+# or by hand:
 mkdir -p ~/.config/opencode/skills
 cp -r skills/* ~/.config/opencode/skills/
 ```
 
-Start a new session and mention a skill as `@vocab-lookup`, or just ask a question matching its description.
+Start a new session and name a skill with `@vocab-lookup`, or just ask something that matches its description.
 
-Harnesses can also run tools, which is where `vocab-lookup` gets really fast: dict.cc has no official API, but its full dictionary can be downloaded, imported into SQLite, and wrapped in a CLI. Point the skill at it and lookups work offline in ~50 ms.
+### Claude Code, Codex, Antigravity, others
+
+The same folders work in any harness that follows the Agent Skills standard. With the [`skills`](https://github.com/vercel-labs/skills) CLI:
+
+```bash
+npx skills add burninc0de/german-skills                  # pick interactively
+npx skills add burninc0de/german-skills -g -a claude-code
+```
+
+Or copy a skill folder into the harness's skills directory:
+
+```bash
+cp -r skills/vocab-lookup ~/.claude/skills/
+```
+
+### Browser tabs (limited)
+
+Claude on the web/desktop can upload skills as ZIPs (Settings → Capabilities → *Create and edit files* → Plugins → Add → Upload plugin); it works on the Free plan. ChatGPT's Skills tab needs a paid or workspace plan. In both, the skill's scripts can't run and there is no shell, so the skills fall back to prompt-only behavior: `lookup.py` etc. are skipped, and the instructions say to mark what they couldn't verify. Use a harness if you want the full version.
 
 ## How these work
 
-A skill is a folder with a `SKILL.md` holding frontmatter (`name`, `description`) and instructions. The description is what the assistant matches against your request; the body is what it loads when a request matches. The full rules are in each file, nothing is hidden.
+A skill is a folder with a `SKILL.md` holding frontmatter (`name`, `description`) and instructions. The description is what the assistant matches against your request; the body is what it loads when the request matches. Scripts live next to it and are referenced by relative path from the skill directory.
 
-A few conventions here:
+Conventions here:
 
-- **Instruction-only.** No scripts execute, nothing fetches without web access. When a skill checks a source, it says so; when it can't, it says what is uncertain instead of guessing.
-- **Descriptions stay under 200 characters** so they upload cleanly to claude.ai (the spec allows more).
+- **Descriptions stay under 200 characters** so they also fit claude.ai (the spec allows more).
 - **Folder name = `name:` field.**
-- `einfach-sprache` cites **DIN 8581-1:2024-05** and the international **ISO 24495-1**, as summarised on [de.wikipedia.org/wiki/Einfache_Sprache](https://de.wikipedia.org/wiki/Einfache_Sprache), and marks which rules are house style rather than norm (DIN 8581-1 is a non-binding proposal, not law).
+- **Fail visibly.** If a script can't run (no network, no Python), the skill says what is unverified instead of guessing.
+- `einfach-sprache` cites **DIN 8581-1:2024-05** and **ISO 24495-1**, as summarised on [de.wikipedia.org/wiki/Einfache_Sprache](https://de.wikipedia.org/wiki/Einfache_Sprache), and marks which rules are house style rather than norm (DIN 8581-1 is a non-binding proposal, not law).
+
+## Testing
+
+```bash
+python3 tests/test_skills.py          # script checks + live pi smoke tests
+python3 tests/test_skills.py -v       # show full model output
+```
+
+`tests/test_skills.py` runs the scripts directly (deterministic), lints the frontmatter, then sends one prompt per skill through `pi` (any harness CLI will do; set `PI_BIN` if it's not `pi`) in an empty temp directory with only that skill loaded, and checks hard assertions on the answer.
 
 ## Contributing
 
-Pull requests welcome: sharper instructions, better trigger descriptions, corrections. Keep skills short and instruction-only. If a change needs code, explain why in the PR.
+Pull requests welcome: sharper instructions, better trigger descriptions, corrections. Keep scripts stdlib-only Python.
 
 ## License
 

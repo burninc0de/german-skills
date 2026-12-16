@@ -39,10 +39,18 @@ A1/A2/B1.
 ## Procedure
 1. Read the whole text first; list anything that must be glossed.
 2. Rewrite. Keep names, numbers, dates, and direct quotations exact.
-3. Self-check: any sentence over 25 words (or over 15 without a reason)? any
-   sentence with more than one subordinate clause? any synonym where a word
-   was already fixed? any word the audience wouldn't know? any meaning changed?
-4. Deliver the rewrite, then the word replacements, then anything left out.
+3. Save the rewritten prose to a temp file and lint it from this skill's
+   directory:
+
+   ```bash
+   python3 scripts/lint.py rewrite.md
+   ```
+
+   It flags sentences over 25 words, more than one subordinate clause,
+   Passiv constructions and inflated words. Fix every `FAIL` and run it again.
+4. Check by hand: any synonym where a word was already fixed? any word the
+   audience wouldn't know? any meaning changed?
+5. Deliver the rewrite, then the word replacements, then anything left out.
 
 ## Output
 - The rewrite as prose (don't split into bullets unless the original was a list)

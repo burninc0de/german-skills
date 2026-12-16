@@ -27,16 +27,24 @@ sentence transformation, mock Goethe/ÖSD-style tests, with an answer key.
   reason you could state.
 
 ## Mandatory self-check (before showing the exercise)
-Go through every item and confirm:
-1. Only one valid answer, unless alternatives are listed.
-2. All valid alternatives appear in the key (e.g. "Deutsch / Englisch /
-   Französisch" when any of them fits grammatically).
-3. Blank numbers, word counts, and references to the text line up.
-4. No item depends on a word above the stated level.
-5. Instructions match the conventions of a real exam at that level.
+1. Draft the exercise and answer key, save it to a temp file (e.g. `ex.md`).
+2. Run the checker from this skill's directory:
 
-Fix anything that fails. Do not report the check unless an item needed a
-deliberate exception.
+   ```bash
+   python3 scripts/check_exercise.py ex.md
+   ```
+
+   It checks numbering, blank count, word bank count, and that the answer key
+   and notes sections exist. Fix everything it flags and run it again until it
+   prints `OK`.
+3. Also check by hand:
+   - Only one valid answer, unless alternatives are listed.
+   - All valid alternatives appear in the key (e.g. "Deutsch / Englisch /
+     Französisch" when any of them fits grammatically).
+   - No item depends on a word above the stated level.
+   - Instructions match the conventions of a real exam at that level.
+
+Do not report the check unless an item needed a deliberate exception.
 
 ## Output
 1. Title line: level, topic, exercise type, item count

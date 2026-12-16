@@ -27,8 +27,15 @@ or a regional variant. If you are unsure, mark that field "unverified" and stop.
 - **English gloss**, plus 1–2 alternate translations if the first is narrow
 
 ## Procedure
-1. Look the term up if you have web access: dict.cc
-   `https://www.dict.cc/?s=<term>` and/or Duden; read the actual entry.
+1. Run the lookup script from this skill's directory:
+
+   ```bash
+   python3 scripts/lookup.py "<term>"
+   ```
+
+   It fetches dict.cc and prints the entries. If the script fails (no network,
+   no Python), fall back to your own knowledge and mark every field you could
+   not verify as "unverified". Never present a guess as a dictionary entry.
 2. Pick the ≤8 most relevant entries: exact matches first, then close
    compounds if the user asked about a phrase.
 3. Present them, then add one line:
