@@ -50,6 +50,18 @@ cp -r skills/vocab-lookup ~/.claude/skills/
 
 Claude on the web/desktop can upload skills as ZIPs (Settings → Capabilities → *Create and edit files* → Plugins → Add → Upload plugin); it works on the Free plan. ChatGPT's Skills tab needs a paid or workspace plan. In both, the skill's scripts can't run and there is no shell, so the skills fall back to prompt-only behavior: `lookup.py` etc. are skipped, and the instructions say to mark what they couldn't verify. Use a harness if you want the full version.
 
+## Make them yours
+
+These are meant as starting points and building blocks, not finished products. Don't edit them by hand: tell your harness in plain language what you want.
+
+- "Change vocab-lookup so it always adds an example sentence."
+- "Print the vocab results as a plain list instead of a table."
+- "Use dict.leo.org instead of dict.cc."
+- "Make the einfach-sprache linter stricter about Passiv."
+- "Add a fifth skill that quizzes me on the words I looked up yesterday."
+
+The agent can edit the `SKILL.md` and the scripts for you. Different output style, different source, stricter checker: just ask.
+
 ## How these work
 
 A skill is a folder with a `SKILL.md` holding frontmatter (`name`, `description`) and instructions. The description is what the assistant matches against your request; the body is what it loads when the request matches. Scripts live next to it and are referenced by relative path from the skill directory.
