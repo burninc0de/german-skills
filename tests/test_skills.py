@@ -236,15 +236,16 @@ def case_runner(case, verbose):
     if verbose:
         print(f"\n----- {case['name']} ({elapsed:.1f}s) -----\n{out}\n-----")
     failures = []
+    plain = re.sub(r"[*_`]", "", out)  # ignore markdown emphasis in assertions
     for label, pattern in case["must"]:
-        if not re.search(pattern, out, re.I | re.S):
+        if not re.search(pattern, plain, re.I | re.S):
             failures.append(f"missing: {label} (/{pattern}/)")
     for label, pattern in case["must_not"]:
-        if re.search(pattern, out, re.I | re.S):
+        if re.search(pattern, plain, re.I | re.S):
             failures.append(f"forbidden: {label} (/{pattern}/)")
     if "check" in case:
         try:
-            case["check"](out)
+            case["check"](plain)
         except AssertionError as e:
             failures.append(str(e))
     if failures:

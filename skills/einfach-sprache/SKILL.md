@@ -6,9 +6,11 @@ description: "Use when the user wants German text rewritten in Einfache Sprache 
 # Einfache Sprache Rewrite
 
 ## Language
-Reply in the language the user writes in. German words, example sentences and
-the German text being worked on stay German; explanations, notes and headings
-follow the user's language.
+Answer in the language of the user's message, not the language of the word or
+text being discussed. If the user writes in English, answer in English even
+when the question is about a German word. German words, example sentences and
+the German text being worked on stay German; everything else follows the user's
+language.
 
 ## When to use
 Rewriting German text for learners or plain-language readers: news, letters,

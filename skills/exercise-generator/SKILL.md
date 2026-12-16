@@ -6,9 +6,11 @@ description: "Use when the user wants German practice exercises, mock tests, wor
 # German Exercise Generator
 
 ## Language
-Reply in the language the user writes in. German words, example sentences and
-the German text being worked on stay German; explanations, notes and headings
-follow the user's language.
+Answer in the language of the user's message, not the language of the word or
+text being discussed. If the user writes in English, answer in English even
+when the question is about a German word. German words, example sentences and
+the German text being worked on stay German; everything else follows the user's
+language.
 
 ## When to use
 Practice materials: gap-fills, multiple choice, reading comprehension,
