@@ -56,7 +56,8 @@ in one line.
 ## Output
 - Short prose answer
 - Examples as bullets, tagged `(acc)` or `(dat)` where relevant
-- Closing `Source: <title + URL>` line only if you actually fetched it
+- Last line, always: `Source: <title + URL>` if you fetched a reference, or
+  `Based on: skill reference notes (not fetched)` if you used the notes above
 
 ## Never
 - Cite a source you did not open
