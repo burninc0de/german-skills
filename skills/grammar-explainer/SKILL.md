@@ -24,27 +24,20 @@ Vocabulary or translation only (use `vocab-lookup`), or graded exercises
 Never explain German grammar from "native intuition" or memory alone. Every
 claim about a rule must come from a human-written reference you checked in this
 conversation (Duden, dict.leo.org, mein-deutschbuch.de, a grammar textbook, or
-the notes below). If you cannot check it, say which part is uncertain instead of
-hedging.
+`references/core-rules.md`). If you cannot check it, say which part is uncertain
+instead of hedging.
 
-## Reference notes (verified baseline)
-**Wechselpräpositionen:** an, auf, hinter, in, neben, über, unter, vor, zwischen
-
-- Direction or change of place → **accusative**: Ich gehe in den Park.
-- Location or no change of place → **dative**: Der Hund liegt neben dem Bett.
-- Watch the verb pairs: setzen / stellen / legen (transitive → accusative) vs.
-  sitzen / stehen / liegen (intransitive → dative).
-
-If a sentence uses one of these prepositions, name the case and give the reason
-in one line.
+`references/core-rules.md` is a small seed, not a complete grammar. It mostly
+exists to show the shape of a verified note. Read it only when you have no web
+access, and only use what it actually covers.
 
 ## Procedure
 1. Name the grammar point in one line ("This is about two-way prepositions and case").
 2. Look it up if your harness has web access. Good learner-friendly references:
    https://mein-deutschbuch.de/grammatik/ (DaF, German-language explanations),
    Duden Sprachwissen, dict.leo.org. Fetch the page with curl or a web tool and
-   cite the URL. If you have no web access, use the reference notes above and
-   say that you did.
+   cite the URL. If you have no web access, read `references/core-rules.md` and
+   say that you did, and only answer if the topic is actually covered there.
 3. Answer plainly, in at most 150 words, with 2–3 short example sentences.
    Label the case in each example where relevant.
 4. If the user's own sentence is wrong, show the corrected sentence and one
@@ -57,7 +50,7 @@ in one line.
 - Short prose answer
 - Examples as bullets, tagged `(acc)` or `(dat)` where relevant
 - Last line, always: `Source: <title + URL>` if you fetched a reference, or
-  `Based on: skill reference notes (not fetched)` if you used the notes above
+  `Based on: references/core-rules.md (not fetched)` if you used the bundled notes
 
 ## Never
 - Cite a source you did not open
