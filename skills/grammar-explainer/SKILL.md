@@ -23,7 +23,7 @@ Vocabulary or translation only (use `vocab-lookup`), or graded exercises
 ## Core rule
 Never explain German grammar from "native intuition" or memory alone. Every
 claim about a rule must come from a human-written reference you checked in this
-conversation (Duden, dict.leo.org, mein-deutschbuch.de, a grammar textbook, or
+conversation (Duden, mein-deutschbuch.de, a grammar textbook, or
 `references/core-rules.md`). If you cannot check it, say which part is uncertain
 instead of hedging.
 
@@ -35,7 +35,7 @@ access, and only use what it actually covers.
 1. Name the grammar point in one line ("This is about two-way prepositions and case").
 2. Look it up if your harness has web access. Good learner-friendly references:
    https://mein-deutschbuch.de/grammatik/ (DaF, German-language explanations),
-   Duden Sprachwissen, dict.leo.org. Fetch the page with curl or a web tool and
+   Duden Sprachwissen. Fetch the page with curl or a web tool and
    cite the URL. If you have no web access, read `references/core-rules.md` and
    say that you did, and only answer if the topic is actually covered there.
 3. Answer plainly, in at most 150 words, with 2–3 short example sentences.

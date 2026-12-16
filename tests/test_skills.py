@@ -163,7 +163,7 @@ CASES = [
             ("names accusative (in English)", r"accusative"),
             ("mentions dative", r"\bdativ|dative|\(dat\)"),
             ("uses the example", r"in den Park"),
-            ("says where the answer came from", r"referenz|reference|notiz|note|nicht online|offline|Duden|leo\.org|mein-deutschbuch"),
+            ("says where the answer came from", r"referenz|reference|notiz|note|nicht online|offline|Duden|mein-deutschbuch"),
         ],
         "must_not": [
             ("wrongly maps direction to dative", r"richtung[^.\n]{0,30}(→|->|:)\s*\**\s*(den\s+)?dativ"),

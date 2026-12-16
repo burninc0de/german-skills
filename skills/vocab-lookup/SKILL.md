@@ -40,9 +40,11 @@ or a regional variant. If you are unsure, mark that field "unverified" and stop.
    python3 scripts/lookup.py "<term>"
    ```
 
-   It fetches dict.cc and prints the entries. If the script fails (no network,
-   no Python), fall back to your own knowledge and mark every field you could
-   not verify as "unverified". Never present a guess as a dictionary entry.
+   It fetches dict.cc and prints the entries. If dict.cc has no usable entry,
+   dict.leo.org is a reasonable fallback dictionary to check with a web fetch.
+   If neither works (no network, no Python), fall back to your own knowledge
+   and mark every field you could not verify as "unverified". Never present a
+   guess as a dictionary entry.
 2. Pick the ≤8 most relevant entries: exact matches first, then close
    compounds if the user asked about a phrase.
 3. Present them, then add one line:
