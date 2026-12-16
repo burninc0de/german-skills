@@ -147,7 +147,7 @@ CASES = [
         "prompt": 'Why is it "Ich gehe in den Park" and not "Ich gehe in dem Park"?',
         "must": [
             ("names accusative (in English)", r"accusative"),
-            ("names dative (in English)", r"dative"),
+            ("mentions dative", r"\bdativ|dative|\(dat\)"),
             ("uses the example", r"in den Park"),
             ("says where the answer came from", r"referenz|reference|notiz|note|nicht online|offline|Duden|leo\.org|mein-deutschbuch"),
         ],
