@@ -53,6 +53,19 @@ Or just copy a folder into your agent's skills directory:
 cp -r skills/grammar-explainer ~/.claude/skills/
 ```
 
+### OpenCode (free harness)
+
+[OpenCode](https://opencode.ai) is a free, open-source agent for the terminal and desktop, available on all platforms, with native skill support. It reads the same `SKILL.md` folders from `~/.config/opencode/skills/` (global) or `.opencode/skills/` (project) — and it also picks up `~/.claude/skills/` and `~/.agents/skills/`, so anything installed for Claude Code works out of the box.
+
+```bash
+npx skills add burninc0de/german-skills --skill '*' -a opencode -g
+# or, by hand:
+mkdir -p ~/.config/opencode/skills
+cp -r skills/* ~/.config/opencode/skills/
+```
+
+Start a new session and mention a skill as `@vocab-lookup`, or just ask a question matching its description.
+
 Harnesses can also run tools, which is where `vocab-lookup` gets really fast: dict.cc has no official API, but its full dictionary can be downloaded, imported into SQLite, and wrapped in a CLI. Point the skill at it and lookups work offline in ~50 ms.
 
 ## How these work
