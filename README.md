@@ -59,6 +59,7 @@ These are meant as starting points and building blocks, not finished products. D
 - "Use dict.leo.org instead of dict.cc."
 - "Make the einfach-sprache linter stricter about Passiv."
 - "Add a fifth skill that quizzes me on the words I looked up yesterday."
+- "Keep a progress.md file and update it after each session with the words and grammar I struggled with."
 
 The agent can edit the `SKILL.md` and the scripts for you. Different output style, different source, stricter checker: just ask.
 
