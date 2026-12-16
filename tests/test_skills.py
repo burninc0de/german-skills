@@ -131,7 +131,7 @@ def test_scripts_check_exercise():
 
 
 def test_scripts_lint_einfach():
-    script = SKILLS / "einfach-sprache" / "scripts" / "lint.py"
+    script = SKILLS / "einfache-sprache" / "scripts" / "lint.py"
     good = "Die Flugpreise steigen stark. Das gilt besonders für Ziele, die bisher billig waren.\n"
     bad = ("Der Passagier wird vom Personal informiert. " + " ".join(["sehr"] * 26) + ".\n")
     with tempfile.TemporaryDirectory() as tmp:
@@ -205,7 +205,7 @@ CASES = [
     },
     {
         "name": "llm_einfach_sprache_rewrite",
-        "skill": "einfach-sprache",
+        "skill": "einfache-sprache",
         "prompt": (
             "Rewrite this in Einfache Sprache: Besonders stark steigen auch die Flugpreise bei den "
             "bislang als preiswert geltenden Zielen Bulgarien, Türkei und Ägypten. Sie sind bis zu "

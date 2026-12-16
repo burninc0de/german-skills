@@ -1,5 +1,5 @@
 ---
-name: einfach-sprache
+name: einfache-sprache
 description: "Use when the user wants German text rewritten in Einfache Sprache (DIN 8581-1) or Leichte Sprache, or simplified to a CEFR level."
 ---
 

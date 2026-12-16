@@ -12,7 +12,7 @@ Each skill is a folder with a `SKILL.md` plus a small helper script, so the agen
 | [`grammar-explainer`](skills/grammar-explainer/SKILL.md) | Explains German grammar from checked references, and says when it is unsure | (reference notes in the skill, optional web check) |
 | [`vocab-lookup`](skills/vocab-lookup/SKILL.md) | Looks up a German word: article, plural, register, regional variants | `scripts/lookup.py` fetches dict.cc and prints the entries |
 | [`exercise-generator`](skills/exercise-generator/SKILL.md) | Builds CEFR-level exercises with an answer key | `scripts/check_exercise.py` validates blanks, numbering and word bank |
-| [`einfach-sprache`](skills/einfach-sprache/SKILL.md) | Rewrites text in Einfache/Leichte Sprache (DIN 8581-1 oriented) | `scripts/lint.py` flags long sentences, Passiv, inflated words |
+| [`einfache-sprache`](skills/einfache-sprache/SKILL.md) | Rewrites text in Einfache/Leichte Sprache (DIN 8581-1 oriented) | `scripts/lint.py` flags long sentences, Passiv, inflated words |
 
 Requirements: Python 3, and network access for `lookup.py`. No pip installs.
 
@@ -59,7 +59,7 @@ Conventions here:
 - **Descriptions stay under 200 characters** so they also fit claude.ai (the spec allows more).
 - **Folder name = `name:` field.**
 - **Fail visibly.** If a script can't run (no network, no Python), the skill says what is unverified instead of guessing.
-- `einfach-sprache` cites **DIN 8581-1:2024-05** and **ISO 24495-1**, as summarised on [de.wikipedia.org/wiki/Einfache_Sprache](https://de.wikipedia.org/wiki/Einfache_Sprache), and marks which rules are house style rather than norm (DIN 8581-1 is a non-binding proposal, not law).
+- `einfache-sprache` cites **DIN 8581-1:2024-05** and **ISO 24495-1**, as summarised on [de.wikipedia.org/wiki/Einfache_Sprache](https://de.wikipedia.org/wiki/Einfache_Sprache), and marks which rules are house style rather than norm (DIN 8581-1 is a non-binding proposal, not law).
 
 ## Testing
 

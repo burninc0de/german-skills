@@ -18,7 +18,7 @@ register, regional variants.
 
 ## Do not use for
 Grammar explanations (`grammar-explainer`), exercises (`exercise-generator`),
-or rewriting texts (`einfach-sprache`).
+or rewriting texts (`einfache-sprache`).
 
 ## Core rule
 A dictionary entry is a record, not a guess. Never invent a plural, a gender,
