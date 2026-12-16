@@ -37,7 +37,7 @@ A1/A2/B1.
 4. **Known words:** everything must be known to the readership. Prefer common
    words; replace rare or formal ones (preiswert → billig, kostspielig → teuer).
 
-## Further house rules (from the 2023 article, not DIN)
+## Further house rules (from the original article, not DIN)
 5. Active voice: name who does what.
 6. Concrete instead of abstract; break complex ideas into small sentences.
 7. Explain anything unfamiliar: keep a necessary term, gloss it in the next
