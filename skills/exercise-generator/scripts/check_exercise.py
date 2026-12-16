@@ -85,9 +85,17 @@ def main():
                 m = re.match(r"\s*(\d+)[.)]\s+(.+)", line)
                 if not m:
                     continue
-                alts = [a.strip(" *_`") for a in re.split(r"/|\bor\b", m.group(2))]
-                first = alts[0].split()[0].lower() if alts and alts[0] else ""
-                if first and first not in bank_lower:
+                alts = [a.strip(" *_`.,;:!?") for a in re.split(r"/|\bor\b", m.group(2))]
+                first = alts[0].lower() if alts and alts[0] else ""
+
+                def in_bank(a):
+                    if not a:
+                        return True
+                    if a in bank_lower:
+                        return True
+                    return any(a.startswith(w + " ") or w.startswith(a + " ") for w in bank_lower)
+
+                if not in_bank(first):
                     problems.append(f"answer {m.group(1)} ({alts[0]!r}) is not in the word bank")
 
     if problems:

@@ -46,10 +46,15 @@ def prose_only(text):
     return "\n".join(lines)
 
 
+ABBREV = ("z.B.", "z. B.", "d.h.", "d. h.", "u.a.", "u. a.", "bzw.", "ca.", "Dr.", "Nr.", "vgl.", "etc.")
+
+
 def sentences(text):
     text = re.sub(r"[*_`\[\]]", "", text)
+    for abbr in ABBREV:
+        text = text.replace(abbr, abbr.replace(".", "\u2024"))
     for s in re.split(r"(?<=[.!?])\s+", text):
-        s = s.strip()
+        s = s.replace("\u2024", ".").strip()
         if s:
             yield s
 

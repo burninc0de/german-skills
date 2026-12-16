@@ -122,6 +122,13 @@ def test_scripts_check_exercise():
                            capture_output=True, text=True, timeout=30)
         assert p.returncode == 1 and "word bank" in p.stdout, p.stdout + p.stderr
 
+        mw = ("# A2\n\n> mit Karte · Rechnung\n\n1. Ich zahle ______.\n2. Die ______, bitte!\n\n"
+              "## Answer key\n1. mit Karte\n2. Rechnung\n\n## Notes\n- none\n")
+        mw_f = pathlib.Path(tmp, "mw.md"); mw_f.write_text(mw)
+        p = subprocess.run([sys.executable, str(script), str(mw_f)],
+                           capture_output=True, text=True, timeout=30)
+        assert p.returncode == 0, "multi-word bank answer failed: " + p.stdout + p.stderr
+
 
 def test_scripts_lint_einfach():
     script = SKILLS / "einfach-sprache" / "scripts" / "lint.py"
@@ -136,6 +143,13 @@ def test_scripts_lint_einfach():
         p = subprocess.run([sys.executable, str(script), str(bad_f)],
                            capture_output=True, text=True, timeout=30)
         assert p.returncode == 1, p.stdout + p.stderr
+
+        # must not split sentences at "z.B." and miss a >25-word sentence
+        abbr = "Wir treffen uns z.B. " + " ".join(["sehr"] * 24) + ".\n"
+        abbr_f = pathlib.Path(tmp, "abbr.md"); abbr_f.write_text(abbr)
+        p = subprocess.run([sys.executable, str(script), str(abbr_f)],
+                           capture_output=True, text=True, timeout=30)
+        assert p.returncode == 1, "abbreviation split hid a long sentence: " + p.stdout + p.stderr
 
 
 # ---------------------------------------------------------- behavioural tests
