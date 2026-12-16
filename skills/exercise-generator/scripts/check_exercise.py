@@ -66,14 +66,29 @@ def main():
         if blanks != len(key_nums):
             problems.append(f"{blanks} blanks but {len(key_nums)} answers")
 
-        # optional word bank: a line starting with ">" in the exercise
+        open_cloze = bool(re.search(r"open cloze|ohne Wortbank|without word bank|no word bank", exercise, re.I))
         banks = re.findall(r"(?m)^\s*>\s*(.+)$", exercise)
+        allows_extra = bool(re.search(r"extra\b|additional\b|mehr Wörter|zusätzlich", exercise, re.I))
+        words = []
         if banks:
             bank_line = banks[0]
             words = [w.strip(" *_`") for w in re.split(r"[·|]|\s{2,}", bank_line) if w.strip(" *_`")]
-            allows_extra = bool(re.search(r"extra\b|additional\b|mehr Wörter|zusätzlich", exercise, re.I))
             if len(words) != blanks and not allows_extra:
                 problems.append(f"word bank has {len(words)} words for {blanks} blanks")
+        elif not open_cloze:
+            problems.append("no word bank ('>' line, one word per blank); "
+                            "add one, or label the exercise as an open cloze")
+
+        if words:
+            bank_lower = {w.lower() for w in words}
+            for line in key.splitlines():
+                m = re.match(r"\s*(\d+)[.)]\s+(.+)", line)
+                if not m:
+                    continue
+                alts = [a.strip(" *_`") for a in re.split(r"/|\bor\b", m.group(2))]
+                first = alts[0].split()[0].lower() if alts and alts[0] else ""
+                if first and first not in bank_lower:
+                    problems.append(f"answer {m.group(1)} ({alts[0]!r}) is not in the word bank")
 
     if problems:
         for p in problems:

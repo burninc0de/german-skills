@@ -59,6 +59,8 @@ A1/A2/B1.
 
 ## Output
 - The rewrite as prose, in German (don't split into bullets unless the original was a list)
+- Keep the two headings literal: `## Word replacements` and `## Not kept`,
+  whatever language the user writes in
 - `## Word replacements`: small table: original → plain
 - `## Not kept`: anything dropped and why; or "nothing dropped"
 

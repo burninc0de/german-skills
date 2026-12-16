@@ -103,9 +103,11 @@ def test_scripts_lookup():
 
 def test_scripts_check_exercise():
     script = SKILLS / "exercise-generator" / "scripts" / "check_exercise.py"
-    good = ("# A1 Lückentext\n\n1. Ich möchte ______ Kaffee.\n2. Was ______ der Kuchen?\n\n"
+    good = ("# A1 Lückentext\n\n> einen · kostet\n\n"
+            "1. Ich möchte ______ Kaffee.\n2. Was ______ der Kuchen?\n\n"
             "## Answer key\n1. einen\n2. kostet\n\n## Notes\n- All A1.\n")
     bad = good.replace("1. einen", "1. einen\n3. zuviel")
+    bad_bank = good.replace("1. einen", "1. fehlt")
     with tempfile.TemporaryDirectory() as tmp:
         good_f = pathlib.Path(tmp, "good.md"); good_f.write_text(good)
         bad_f = pathlib.Path(tmp, "bad.md"); bad_f.write_text(bad)
@@ -115,6 +117,10 @@ def test_scripts_check_exercise():
         p = subprocess.run([sys.executable, str(script), str(bad_f)],
                            capture_output=True, text=True, timeout=30)
         assert p.returncode == 1, p.stdout + p.stderr
+        bank_f = pathlib.Path(tmp, "bad_bank.md"); bank_f.write_text(bad_bank)
+        p = subprocess.run([sys.executable, str(script), str(bank_f)],
+                           capture_output=True, text=True, timeout=30)
+        assert p.returncode == 1 and "word bank" in p.stdout, p.stdout + p.stderr
 
 
 def test_scripts_lint_einfach():
@@ -159,6 +165,17 @@ CASES = [
             ("links dict.cc", r"dict\.cc"),
         ],
         "must_not": [],
+    },
+    {
+        "name": "llm_vocab_unknown_word",
+        "skill": "vocab-lookup",
+        "prompt": "What does the German word 'Schmorkelputz' mean? Give article and plural.",
+        "must": [
+            ("refuses to guess", r"unverified|won't guess|couldn't verify|could not verify|cannot confirm|no dictionary entry|no entry|no matches"),
+        ],
+        "must_not": [
+            ("invents an article", r"\b(das|der|die)\s+Schmorkelputz\b"),
+        ],
     },
     {
         "name": "llm_exercise_a1_gapfill",
