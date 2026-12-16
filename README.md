@@ -24,25 +24,23 @@ Skills are made for a harness: a terminal/desktop agent with a working directory
 
 [OpenCode](https://opencode.ai) is a free, open-source agent for terminal and desktop, available on all platforms. It reads skills from `~/.config/opencode/skills/` (or `.opencode/skills/` per project), and also picks up `~/.claude/skills/` and `~/.agents/skills/`.
 
-```bash
-npx skills add burninc0de/german-skills --skill '*' -a opencode -g
-# or by hand:
-mkdir -p ~/.config/opencode/skills
-cp -r skills/* ~/.config/opencode/skills/
+Start a session and tell it:
+
+```text
+Install the skills from https://github.com/burninc0de/german-skills
 ```
 
-Start a new session and name a skill with `@vocab-lookup`, or just ask something that matches its description.
+Then name a skill with `@vocab-lookup`, or just ask something that matches its description.
 
 ### Claude Code, Codex, Antigravity, others
 
-The same folders work in any harness that follows the Agent Skills standard. With the [`skills`](https://github.com/vercel-labs/skills) CLI:
+The same folders work in any harness that follows the Agent Skills standard. Again, just point your agent at the repo:
 
-```bash
-npx skills add burninc0de/german-skills                  # pick interactively
-npx skills add burninc0de/german-skills -g -a claude-code
+```text
+Install the skills from https://github.com/burninc0de/german-skills
 ```
 
-Or copy a skill folder into the harness's skills directory:
+Or copy a skill folder into the harness's skills directory by hand:
 
 ```bash
 cp -r skills/vocab-lookup ~/.claude/skills/

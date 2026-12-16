@@ -5,6 +5,11 @@ description: "Use when the user wants German practice exercises, mock tests, wor
 
 # German Exercise Generator
 
+## Language
+Reply in the language the user writes in. German words, example sentences and
+the German text being worked on stay German; explanations, notes and headings
+follow the user's language.
+
 ## When to use
 Practice materials: gap-fills, multiple choice, reading comprehension,
 sentence transformation, mock Goethe/ÖSD-style tests, with an answer key.
@@ -48,6 +53,7 @@ Do not report the check unless an item needed a deliberate exception.
 
 ## Output
 1. Title line: level, topic, exercise type, item count
+   (keep the literal heading `## Answer key` below, whatever language the user writes in)
 2. Instructions (same language as a real exam at that level)
 3. The exercise (no answers visible)
 4. `## Answer key`: answers per item; a one-line explanation for any item

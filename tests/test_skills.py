@@ -138,12 +138,12 @@ CASES = [
     {
         "name": "llm_grammar_case_government",
         "skill": "grammar-explainer",
-        "prompt": 'Warum heißt es "Ich gehe in den Park" und nicht "Ich gehe in dem Park"?',
+        "prompt": 'Why is it "Ich gehe in den Park" and not "Ich gehe in dem Park"?',
         "must": [
-            ("names accusative", r"akkusativ|accusative"),
-            ("names dative", r"dativ|dative"),
+            ("names accusative (in English)", r"accusative"),
+            ("names dative (in English)", r"dative"),
             ("uses the example", r"in den Park"),
-            ("says where the answer came from", r"referenz|reference|notiz|note|nicht online|offline|Duden|canoonet"),
+            ("says where the answer came from", r"referenz|reference|notiz|note|nicht online|offline|Duden|leo\.org|mein-deutschbuch"),
         ],
         "must_not": [
             ("wrongly maps direction to dative", r"richtung[^.\n]{0,30}(→|->|:)\s*\**\s*(den\s+)?dativ"),

@@ -5,6 +5,11 @@ description: "Use when the user asks what a German word or phrase means, or how 
 
 # German Vocabulary Lookup
 
+## Language
+Reply in the language the user writes in. German words, example sentences and
+the German text being worked on stay German; explanations, notes and headings
+follow the user's language.
+
 ## When to use
 Meanings, translations, how to say something, article and plural, word choice,
 register, regional variants.

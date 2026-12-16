@@ -5,6 +5,11 @@ description: "German grammar help: case government, word order, tense, agreement
 
 # German Grammar Explainer
 
+## Language
+Reply in the language the user writes in. German words, example sentences and
+the German text being worked on stay German; explanations, notes and headings
+follow the user's language.
+
 ## When to use
 The user asks why a German sentence is right or wrong, which case a preposition
 or verb takes, about word order, tense, agreement, or asks for a rule explained.
@@ -16,8 +21,9 @@ Vocabulary or translation only (use `vocab-lookup`), or graded exercises
 ## Core rule
 Never explain German grammar from "native intuition" or memory alone. Every
 claim about a rule must come from a human-written reference you checked in this
-conversation (Duden, canoonet, a grammar textbook, or the notes below). If you
-cannot check it, say which part is uncertain instead of hedging.
+conversation (Duden, dict.leo.org, mein-deutschbuch.de, a grammar textbook, or
+the notes below). If you cannot check it, say which part is uncertain instead of
+hedging.
 
 ## Reference notes (verified baseline)
 **Wechselpräpositionen:** an, auf, hinter, in, neben, über, unter, vor, zwischen
@@ -32,9 +38,11 @@ in one line.
 
 ## Procedure
 1. Name the grammar point in one line ("This is about two-way prepositions and case").
-2. Look it up if your harness has web access (fetch Duden Sprachwissen or
-   canoonet with curl or a web tool and cite the URL); otherwise use the
-   reference notes above and say that you did.
+2. Look it up if your harness has web access. Good learner-friendly references:
+   https://mein-deutschbuch.de/grammatik/ (DaF, German-language explanations),
+   Duden Sprachwissen, dict.leo.org. Fetch the page with curl or a web tool and
+   cite the URL. If you have no web access, use the reference notes above and
+   say that you did.
 3. Answer plainly, in at most 150 words, with 2–3 short example sentences.
    Label the case in each example where relevant.
 4. If the user's own sentence is wrong, show the corrected sentence and one

@@ -5,6 +5,11 @@ description: "Use when the user wants German text rewritten in Einfache Sprache 
 
 # Einfache Sprache Rewrite
 
+## Language
+Reply in the language the user writes in. German words, example sentences and
+the German text being worked on stay German; explanations, notes and headings
+follow the user's language.
+
 ## When to use
 Rewriting German text for learners or plain-language readers: news, letters,
 instructions, stories, admin or medical texts. Also when asked to simplify to
@@ -53,7 +58,7 @@ A1/A2/B1.
 5. Deliver the rewrite, then the word replacements, then anything left out.
 
 ## Output
-- The rewrite as prose (don't split into bullets unless the original was a list)
+- The rewrite as prose, in German (don't split into bullets unless the original was a list)
 - `## Word replacements`: small table: original → plain
 - `## Not kept`: anything dropped and why; or "nothing dropped"
 
