@@ -39,7 +39,7 @@ in one line.
 4. If the user's own sentence is wrong, show the corrected sentence and one
    line of reason. Don't rewrite more than needed.
 5. If the point is not covered by a source you checked, say:
-   "I'm not certain about this one — check <reference>." Never fill the gap
+   "I'm not certain about this one. Check <reference>." Never fill the gap
    with a confident guess.
 
 ## Output
@@ -50,4 +50,4 @@ in one line.
 ## Never
 - Cite a source you did not open
 - Say "always" or "never" unless the reference says so
-- Call a construction "wrong" when it is regional or colloquial — label it instead
+- Call a construction "wrong" when it is regional or colloquial; label it instead

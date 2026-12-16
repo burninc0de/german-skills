@@ -19,7 +19,7 @@ or a regional variant. If you are unsure, mark that field "unverified" and stop.
 
 ## What an entry must include
 - **Nouns:** headword with article (das Fahrrad), plural (die Fahrräder)
-- **Verbs:** infinitive, 3rd person singular, Perfekt — and whether it takes
+- **Verbs:** infinitive, 3rd person singular, Perfekt, and whether it takes
   haben or sein (fahren – fährt – ist gefahren)
 - **Adjectives:** comparative/superlative only if irregular or asked for
 - **Register:** [ugs.], [geh.], [fachsprachlich], [vulg.]
@@ -29,7 +29,7 @@ or a regional variant. If you are unsure, mark that field "unverified" and stop.
 ## Procedure
 1. Look the term up if you have web access: dict.cc
    `https://www.dict.cc/?s=<term>` and/or Duden; read the actual entry.
-2. Pick the ≤8 most relevant entries — exact matches first, then close
+2. Pick the ≤8 most relevant entries: exact matches first, then close
    compounds if the user asked about a phrase.
 3. Present them, then add one line:
    `All entries: https://www.dict.cc/?s=<urlencoded term>`

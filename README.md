@@ -3,16 +3,16 @@
 Four small, instruction-only skills for learning German with an AI assistant.
 They pair with the blog post [Building Your Own Language Tutor](https://learnoutlive.com/…).
 
-No scripts, no network required. Each skill is one `SKILL.md` — readable in under a minute, forkable, improvable.
+No scripts, no network required. Each skill is one `SKILL.md`, readable in under a minute, forkable, improvable.
 
 ## What's inside
 
 | Skill | Use it when you want to… | Fixes the classic failure of… |
 | --- | --- | --- |
-| [`grammar-explainer`](skills/grammar-explainer/SKILL.md) | Understand why a German sentence is right or wrong — case, word order, tense | confident dative/accusative swaps |
+| [`grammar-explainer`](skills/grammar-explainer/SKILL.md) | Understand why a German sentence is right or wrong (case, word order, tense) | confident dative/accusative swaps |
 | [`vocab-lookup`](skills/vocab-lookup/SKILL.md) | Look up a word or phrase: article, plural, register, regional variants | thin "Wald = forest" glossaries |
 | [`exercise-generator`](skills/exercise-generator/SKILL.md) | Get level-appropriate practice with an answer key | answer keys that reject valid answers |
-| [`einfach-sprache`](skills/einfach-sprache/SKILL.md) | Rewrite a text in Einfache or Leichte Sprache | — (codifies the 7 rules, follows DIN 8581-1) |
+| [`einfach-sprache`](skills/einfach-sprache/SKILL.md) | Rewrite a text in Einfache or Leichte Sprache | n/a (codifies the 7 rules, follows DIN 8581-1) |
 
 ## Install
 
@@ -21,7 +21,7 @@ No scripts, no network required. Each skill is one `SKILL.md` — readable in un
 Claude skills work on the Free plan too.
 
 1. Turn on **Create and edit files** under **Settings → Capabilities** (called *Code execution and file creation* in some layouts).
-2. Make a ZIP of one skill folder — the folder itself must be at the top level of the archive:
+2. Make a ZIP of one skill folder. The folder itself must be at the top level of the archive:
 
    ```bash
    cd skills
@@ -55,7 +55,7 @@ cp -r skills/grammar-explainer ~/.claude/skills/
 
 ### OpenCode (free harness)
 
-[OpenCode](https://opencode.ai) is a free, open-source agent for the terminal and desktop, available on all platforms, with native skill support. It reads the same `SKILL.md` folders from `~/.config/opencode/skills/` (global) or `.opencode/skills/` (project) — and it also picks up `~/.claude/skills/` and `~/.agents/skills/`, so anything installed for Claude Code works out of the box.
+[OpenCode](https://opencode.ai) is a free, open-source agent for the terminal and desktop, available on all platforms, with native skill support. It reads the same `SKILL.md` folders from `~/.config/opencode/skills/` (global) or `.opencode/skills/` (project). It also picks up `~/.claude/skills/` and `~/.agents/skills/`, so anything installed for Claude Code works out of the box.
 
 ```bash
 npx skills add burninc0de/german-skills --skill '*' -a opencode -g
@@ -70,7 +70,7 @@ Harnesses can also run tools, which is where `vocab-lookup` gets really fast: di
 
 ## How these work
 
-A skill is a folder with a `SKILL.md` holding frontmatter (`name`, `description`) and instructions. The description is what the assistant matches against your request; the body is what it loads when a request matches. The full rules are in each file — nothing is hidden.
+A skill is a folder with a `SKILL.md` holding frontmatter (`name`, `description`) and instructions. The description is what the assistant matches against your request; the body is what it loads when a request matches. The full rules are in each file, nothing is hidden.
 
 A few conventions here:
 
@@ -81,7 +81,7 @@ A few conventions here:
 
 ## Contributing
 
-Pull requests welcome: sharper instructions, better trigger descriptions, corrections. Keep skills short and instruction-only — if a change needs code, explain why in the PR.
+Pull requests welcome: sharper instructions, better trigger descriptions, corrections. Keep skills short and instruction-only. If a change needs code, explain why in the PR.
 
 ## License
 

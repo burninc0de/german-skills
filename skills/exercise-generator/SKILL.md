@@ -7,7 +7,7 @@ description: "Use when the user wants German practice exercises, mock tests, wor
 
 ## When to use
 Practice materials: gap-fills, multiple choice, reading comprehension,
-sentence transformation, mock Goethe/ÖSD-style tests — with an answer key.
+sentence transformation, mock Goethe/ÖSD-style tests, with an answer key.
 
 ## Establish first (or pick a default and state it)
 - CEFR level (A1–C1)
@@ -19,7 +19,7 @@ sentence transformation, mock Goethe/ÖSD-style tests — with an answer key.
 - Grammar and vocabulary stay inside the level. If in doubt, use an easier
   word, not a harder one.
 - Each item has exactly one defensible answer, unless the format allows
-  alternatives — in which case the answer key must list **every** valid one.
+  alternatives, in which case the answer key must list **every** valid one.
 - Gap-fill: blank count equals the number of answers. If there is a word bank,
   it has exactly as many words as blanks, or says explicitly that extra words
   are allowed.
@@ -41,10 +41,10 @@ deliberate exception.
 ## Output
 1. Title line: level, topic, exercise type, item count
 2. Instructions (same language as a real exam at that level)
-3. The exercise — no answers visible
-4. `## Answer key` — answers per item; a one-line explanation for any item
+3. The exercise (no answers visible)
+4. `## Answer key`: answers per item; a one-line explanation for any item
    with more than one accepted answer
-5. `## Notes` — anything deliberately tricky, so learner or teacher knows it
+5. `## Notes`: anything deliberately tricky, so learner or teacher knows it
    was on purpose
 
 ## Never
